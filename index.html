@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeCart | Premium E-Commerce</title>
+    <meta name="description" content="Premium e-commerce platform with curated products, cart management, and seamless checkout">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <nav class="navbar">
+            <div class="nav-left">
+                <a href="#" class="logo">Luxe<span>Cart</span></a>
+                <div class="nav-links">
+                    <a href="#" class="active">Shop</a>
+                    <a href="#categories">Categories</a>
+                    <a href="#deals">Deals</a>
+                    <a href="#new">New Arrivals</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="search-bar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" placeholder="Search products..." id="searchInput" oninput="filterProducts()">
+                </div>
+                <button class="nav-icon" onclick="toggleWishlist()">
+                    ♥ <span class="badge" id="wishlistCount">0</span>
+                </button>
+                <button class="nav-icon cart-btn" onclick="toggleCart()">
+                    🛒 <span class="badge" id="cartCount">0</span>
+                </button>
+                <button class="avatar-btn">H</button>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-tag">New Collection 2025</span>
+                <h1>Discover <span class="gradient-text">Premium</span><br>Tech Essentials</h1>
+                <p>Curated selection of cutting-edge technology products designed for the modern lifestyle</p>
+                <div class="hero-actions">
+                    <button class="btn-primary" onclick="scrollToProducts()">Shop Now</button>
+                    <button class="btn-secondary">View Catalog</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat"><strong>10K+</strong><span>Products</span></div>
+                    <div class="stat"><strong>50K+</strong><span>Customers</span></div>
+                    <div class="stat"><strong>4.9★</strong><span>Rating</span></div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-card card-1">🎧</div>
+                <div class="floating-card card-2">⌚</div>
+                <div class="floating-card card-3">📱</div>
+            </div>
+        </section>
+
+        <section class="categories-section" id="categories">
+            <h2>Shop by Category</h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="filterByCategory('audio')">
+                    <span class="cat-icon">🎧</span><span>Audio</span>
+                </div>
+                <div class="category-card" onclick="filterByCategory('wearables')">
+                    <span class="cat-icon">⌚</span><span>Wearables</span>
+                </div>
+                <div class="category-card" onclick="filterByCategory('accessories')">
+                    <span class="cat-icon">🎮</span><span>Gaming</span>
+                </div>
+                <div class="category-card" onclick="filterByCategory('devices')">
+                    <span class="cat-icon">💻</span><span>Devices</span>
+                </div>
+                <div class="category-card" onclick="filterByCategory('cameras')">
+                    <span class="cat-icon">📷</span><span>Cameras</span>
+                </div>
+                <div class="category-card" onclick="filterByCategory('smart-home')">
+                    <span class="cat-icon">🏠</span><span>Smart Home</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="products-section" id="products">
+            <div class="section-header">
+                <h2>Featured Products</h2>
+                <div class="filter-tabs">
+                    <button class="filter-tab active" onclick="setFilter(this, 'all')">All</button>
+                    <button class="filter-tab" onclick="setFilter(this, 'trending')">Trending</button>
+                    <button class="filter-tab" onclick="setFilter(this, 'new')">New</button>
+                    <button class="filter-tab" onclick="setFilter(this, 'sale')">Sale</button>
+                </div>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+        </section>
+
+        <!-- Cart Sidebar -->
+        <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+        <aside class="cart-sidebar" id="cartSidebar">
+            <div class="cart-header">
+                <h3>Shopping Cart</h3>
+                <button class="close-btn" onclick="toggleCart()">✕</button>
+            </div>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-footer">
+                <div class="cart-summary">
+                    <div class="summary-row"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+                    <div class="summary-row"><span>Shipping</span><span>Free</span></div>
+                    <div class="summary-row"><span>Tax</span><span id="tax">$0.00</span></div>
+                    <div class="summary-row total"><span>Total</span><span id="total">$0.00</span></div>
+                </div>
+                <button class="btn-checkout" onclick="checkout()">Checkout →</button>
+            </div>
+        </aside>
+
+        <!-- Toast -->
+        <div class="toast" id="toast"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
